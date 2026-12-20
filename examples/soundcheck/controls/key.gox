@@ -1,0 +1,34 @@
+package controls
+
+import (
+    s "github.com/egoist/mygo/style"
+    "github.com/egoist/mygo/ui"
+)
+
+type KeyProps struct {
+    Width   int
+    Color   s.Color
+    OnClick func()
+}
+
+func Key(p KeyProps, children func()) {
+    shape := s.Of(s.Align(s.Center), s.Justify(s.Center), s.Background(p.Color),
+        s.Radius(9), s.Height(40), s.Width(p.Width))
+
+    <Box style={shape} onClick={p.OnClick}>
+        {children()}
+    </Box>
+}
+
+type ActionProps struct {
+    Label   string
+    Width   int
+    OnClick func()
+}
+
+func Action(p ActionProps) {
+    label := s.Of(s.FontWeight(s.Bold), s.TextColor(s.Hex("#f2f4fe")), s.FontSize(14))
+    <Key width={p.Width} color={s.Hex("#303441")} onClick={p.OnClick}>
+        <Text style={label}>{p.Label}</Text>
+    </Key>
+}

@@ -1,0 +1,31 @@
+package main
+
+import (
+    "log"
+    "strconv"
+
+    "github.com/egoist/mygo"
+    s "github.com/egoist/mygo/style"
+    "github.com/egoist/mygo/ui"
+)
+
+func counter() {
+    count := ui.NewSignal(0)
+    increment := func() { count.Set(count.Get() + 1) }
+
+    <Column gap={16}>
+        <Text>{strconv.Itoa(count.Get())}</Text>
+        <Button onClick={increment}>Add one</Button>
+    </Column>
+}
+
+func main() {
+    mygo.App.WhenReady(func() {
+        mygo.NewWindow(mygo.WindowOptions{
+            Title: "Counter", Width: 320, Height: 180, Content: ui.View(counter),
+        })
+    })
+    if err := mygo.App.Run(); err != nil {
+        log.Fatal(err)
+    }
+}
